@@ -291,6 +291,52 @@ export class ConfigVariables {
   @ValidateIf((env) => env.AUTH_MICROSOFT_ENABLED)
   AUTH_MICROSOFT_APIS_CALLBACK_URL: string;
 
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.FASTMARK_AUTH,
+    description: 'Enable or disable Fastmail authentication',
+    type: ConfigVariableType.BOOLEAN,
+  })
+  @IsOptional()
+  AUTH_FASTMAIL_ENABLED = false;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.FASTMARK_AUTH,
+    isSensitive: false,
+    description: 'Client ID for Fastmail authentication',
+    type: ConfigVariableType.STRING,
+  })
+  @ValidateIf((env) => env.AUTH_FASTMAIL_ENABLED)
+  AUTH_FASTMAIL_CLIENT_ID: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.FASTMARK_AUTH,
+    isSensitive: true,
+    description: 'Client secret for Fastmail authentication',
+    type: ConfigVariableType.STRING,
+  })
+  @ValidateIf((env) => env.AUTH_FASTMAIL_ENABLED)
+  AUTH_FASTMAIL_CLIENT_SECRET: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.FASTMARK_AUTH,
+    isSensitive: false,
+    description: 'Callback URL for Fastmail authentication',
+    type: ConfigVariableType.STRING,
+  })
+  @IsUrl({ require_tld: false, require_protocol: true })
+  @ValidateIf((env) => env.AUTH_FASTMAIL_ENABLED)
+  AUTH_FASTMAIL_CALLBACK_URL: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.FASTMARK_AUTH,
+    isSensitive: false,
+    description: 'Callback URL for Fastmail APIs',
+    type: ConfigVariableType.STRING,
+  })
+  @IsUrl({ require_tld: false, require_protocol: true })
+  @ValidateIf((env) => env.AUTH_FASTMAIL_ENABLED)
+  AUTH_FASTMAIL_APIS_CALLBACK_URL: string;
+
   /**
    * @deprecated Use is now GA - record page layouts are always seeded
    */
